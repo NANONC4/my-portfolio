@@ -1,5 +1,5 @@
 // src/components/Navbar.jsx
-import { useState, useEffect } from "react"; // ✅ ตรวจสอบตรงนี้ด้วยนะครับว่าสะกดถูก
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { User, Briefcase, Archive, Mail } from "lucide-react"; 
 
@@ -20,7 +20,6 @@ export const Navbar = () => {
         { name: "CONTACT", id: "footer", icon: <Mail size={18} strokeWidth={2.5} /> },
     ];
 
-    // ✅ แก้ไขตัวสะกด useEffect และเพิ่ม Logic ตรวจจับท้ายเว็บ
     useEffect(() => {
         const observerOptions = {
             root: null,
@@ -44,7 +43,6 @@ export const Navbar = () => {
         });
 
         const handleScroll = () => {
-            // เช็คว่าถ้าเลื่อนจนสุดขอบล่างของหน้าจอ ให้บังคับไฮไลท์ที่ footer (Contact)
             const isAtBottom = (window.innerHeight + window.scrollY) >= document.body.offsetHeight - 50;
             if (isAtBottom) {
                 setActiveSection("footer");
@@ -59,12 +57,14 @@ export const Navbar = () => {
     }, []);
 
     return (
-        <div className="fixed top-0 left-0 h-screen w-12 lg:w-16 z-50 flex flex-col justify-center items-center pointer-events-none mix-blend-difference pl-2">
-            <div className="pointer-events-auto flex flex-col gap-4 items-center">
+        // 👇 1. ปรับ Layout: มือถือเกาะขอบบน+แนวนอน, คอม(lg)เกาะขอบซ้าย+แนวตั้ง
+        <div className="fixed top-0 left-0 w-full h-16 lg:w-16 lg:h-screen z-50 flex flex-row lg:flex-col justify-center items-center pointer-events-none mix-blend-difference bg-gradient-to-b from-black/50 lg:bg-none to-transparent">
+            {/* 👇 2. จัดกลุ่มไอคอน: มือถือเรียงแนวนอน (flex-row), คอมเรียงแนวตั้ง (flex-col) */}
+            <div className="pointer-events-auto flex flex-row lg:flex-col gap-4 lg:gap-6 items-center">
                 {navItems.map((item) => {
                     const isActive = activeSection === item.id;
                     return (
-                        <div key={item.name} className="relative flex items-center group">
+                        <div key={item.name} className="relative flex items-center justify-center group">
                             <motion.button
                                 onClick={() => scrollToSection(item.id)}
                                 whileHover={{ scale: 1.1 }}
@@ -86,7 +86,9 @@ export const Navbar = () => {
                                     />
                                 )}
                             </motion.button>
-                            <div className="absolute left-14 px-3 py-1.5 bg-[#0a0a0a] border border-white/20 rounded-lg opacity-0 -translate-x-2 pointer-events-none group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300">
+                            
+                            {/* 👇 3. ปรับ Tooltip: มือถือโผล่ด้านล่าง (-bottom-8), คอมโผล่ด้านขวา (left-14) */}
+                            <div className="absolute -bottom-8 lg:bottom-auto lg:left-14 px-3 py-1.5 bg-[#0a0a0a] border border-white/20 rounded-lg opacity-0 pointer-events-none group-hover:opacity-100 translate-y-2 lg:translate-y-0 lg:-translate-x-2 group-hover:translate-y-0 lg:group-hover:translate-x-1 transition-all duration-300">
                                 <span className={`text-[9px] lg:text-[10px] font-bold tracking-[0.2em] uppercase whitespace-nowrap ${isActive ? 'text-red-500' : 'text-white'}`}>
                                     {item.name}
                                 </span>

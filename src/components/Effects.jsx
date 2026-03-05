@@ -72,12 +72,24 @@ const LiquidLayer = ({ color, height, zIndex, delay }) => (
 export const StaticTextGroup = ({ color, isBloody, bloodProps }) => {
     const styleProps = isBloody ? bloodProps : { color: color };
     return (
-        <div className="flex flex-col items-center gap-[20px] px-4 text-center">
-            <div style={styleProps} className="text-[clamp(1rem,2vw,1.5rem)] tracking-[0.5em] font-bold mb-[10px] m-0">PORTFOLIO</div>
+        <div className="flex flex-col items-center gap-[15px] lg:gap-[20px] px-4 text-center">
+            {/* เติม pl-[0.5em] ชดเชย tracking เพื่อให้คำว่า PORTFOLIO ตรงกลางเป๊ะ */}
+            <div style={styleProps} className="text-[clamp(1rem,2vw,1.5rem)] tracking-[0.5em] font-bold mb-[10px] m-0 pl-[0.5em]">PORTFOLIO</div>
             <div style={styleProps} className="font-black leading-[0.9] tracking-[-2px] m-0 text-[clamp(3rem,12vw,9rem)]">CHATCHAI</div>
             <div style={styleProps} className="font-black leading-[0.9] tracking-[-2px] m-0 text-[clamp(3rem,12vw,9rem)]">DANRUNGRUANG</div>
-            <div style={styleProps} className="text-[clamp(1rem,2vw,1.5rem)] mt-[30px] font-sans m-0">มหาวิทยาลัยศรีปทุม</div>
-            <div style={styleProps} className="text-[clamp(1rem,2vw,1.5rem)] mt-0 font-sans m-0">สาขาอินเตอร์แอคทีฟและเกม</div>
+            
+            {/* 👇 จัด Flex 3 ก้อน และเติม pl (Padding Left) ชดเชย tracking */}
+            <div className="flex flex-wrap items-center justify-center gap-3 lg:gap-5 mt-[15px] lg:mt-[25px] opacity-90">
+                <div style={styleProps} className="text-[clamp(0.85rem,1.5vw,1.2rem)] tracking-[2px] lg:tracking-[4px] font-medium m-0 pl-[2px] lg:pl-[4px]">
+                    มหาวิทยาลัยศรีปทุม
+                </div>
+                <div style={styleProps} className="text-red-600 text-[1rem] lg:text-[1.2rem] opacity-70 m-0">
+                    •
+                </div>
+                <div style={styleProps} className="text-[clamp(0.85rem,1.5vw,1.2rem)] tracking-[2px] lg:tracking-[4px] font-medium m-0 pl-[2px] lg:pl-[4px]">
+                    สาขาอินเตอร์แอคทีฟและเกม
+                </div>
+            </div>
         </div>
     );
 };
@@ -139,16 +151,21 @@ export const StuntDoubleGroup = ({ status, isFallen }) => {
             initial="bleed" 
             animate={isFallen ? "fall" : "bleed"} 
             variants={{ bleed: {}, fall: { transition: { staggerChildren: 0.03, staggerDirection: 1 } } }} 
-            className="flex flex-col items-center gap-[20px] px-4 text-center"
+            className="flex flex-col items-center gap-[15px] lg:gap-[20px] px-4 text-center"
         >
-            <FallingLine text="PORTFOLIO" status={status} className="text-[clamp(1rem,2vw,1.5rem)] tracking-[0.5em] font-bold mb-[10px] m-0" />
+            <FallingLine text="PORTFOLIO" status={status} className="text-[clamp(1rem,2vw,1.5rem)] tracking-[0.5em] font-bold mb-[10px] m-0 pl-[0.5em]" />
             <FallingLine text="CHATCHAI" status={status} className="font-black leading-[0.9] tracking-[-2px] m-0 text-[clamp(3rem,12vw,9rem)]" />
             <FallingLine text="DANRUNGRUANG" status={status} className="font-black leading-[0.9] tracking-[-2px] m-0 text-[clamp(3rem,12vw,9rem)]" />
-            <FallingLine text="มหาวิทยาลัยศรีปทุม" status={status} className="text-[clamp(1rem,2vw,1.5rem)] mt-[30px] font-sans m-0" />
-            <FallingLine text="สาขาอินเตอร์แอคทีฟและเกม" status={status} className="text-[clamp(1rem,2vw,1.5rem)] mt-0 font-sans m-0" />
+            
+            {/* 👇 ทำ Flex แยกก้อนให้ตอนร่วง ก็ยังเรียงตัวสวยงามเป๊ะๆ */}
+            <div className="flex flex-wrap items-center justify-center gap-3 lg:gap-5 mt-[15px] lg:mt-[25px] opacity-90">
+                <FallingLine text="มหาวิทยาลัยศรีปทุม" status={status} className="text-[clamp(0.85rem,1.5vw,1.2rem)] tracking-[2px] lg:tracking-[4px] font-medium m-0 pl-[2px] lg:pl-[4px]" />
+                <FallingLine text="•" status={status} className="text-red-600 text-[1rem] lg:text-[1.2rem] opacity-70 m-0" />
+                <FallingLine text="สาขาอินเตอร์แอคทีฟและเกม" status={status} className="text-[clamp(0.85rem,1.5vw,1.2rem)] tracking-[2px] lg:tracking-[4px] font-medium m-0 pl-[2px] lg:pl-[4px]" />
+            </div>
         </motion.div>
     );
-}; 
+};
 
 // ✅ แก้ไขแค่ Component นี้ครับ (เอาไปทับตัวเดิมล่างสุดของ Effects.jsx)
 // ✅ แก้ไข Component นี้ตัวเดียว (เอาไปทับตัวเดิมล่างสุดของ Effects.jsx)

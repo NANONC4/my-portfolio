@@ -24,7 +24,7 @@ import {
 import localTexture from "./assets/red_veins2.png"; 
 import skullImage from "./assets/black_skull.png"; 
 
-// 🔦 Flashlight Scene (เหมือนเดิม)
+// 🔦 Flashlight Scene (แก้ไขล็อคหน้าจอไม่ให้เลื่อนในมือถือ)
 const FlashlightScene = ({ status, onStart }) => {
     const [isLightOn, setIsLightOn] = useState(false);
     const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
@@ -36,14 +36,22 @@ const FlashlightScene = ({ status, onStart }) => {
             setRawMouse({ x: clientX, y: clientY });
         };
         const handleMouseMove = (e) => updatePosition(e.clientX, e.clientY);
+        
+        // 👇 1. เพิ่มตัวบล็อกการเลื่อนหน้าจอบนมือถือ
         const handleTouchMove = (e) => {
+            if (e.cancelable) {
+                e.preventDefault(); // <--- บล็อกไม่ให้หน้าจอมือถือขยับ
+            }
             if (e.touches.length > 0) {
                 const touch = e.touches[0];
                 updatePosition(touch.clientX, touch.clientY);
             }
         };
+
         window.addEventListener("mousemove", handleMouseMove);
-        window.addEventListener("touchmove", handleTouchMove);
+        // 👇 2. ใส่ { passive: false } เพื่อให้อนุญาตการบล็อกการเลื่อนได้สมบูรณ์
+        window.addEventListener("touchmove", handleTouchMove, { passive: false }); 
+        
         return () => {
             window.removeEventListener("mousemove", handleMouseMove);
             window.removeEventListener("touchmove", handleTouchMove);
@@ -53,10 +61,46 @@ const FlashlightScene = ({ status, onStart }) => {
     const bloodProps = { backgroundImage: `url(${localTexture})`, backgroundSize: 'cover', backgroundPosition: 'center', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', filter: 'brightness(1.2) contrast(1.2)' };
     
     return (
-        <motion.div exit={{ opacity: 0 }} className="h-full w-full absolute z-20">
+        // 👇 3. เปลี่ยนกรอบนอกสุดให้เป็น fixed, ใส่ 100dvh (พอดีจอมือถือเป๊ะๆ) และ touch-none
+        <motion.div exit={{ opacity: 0 }} className="fixed inset-0 w-[100vw] h-[100dvh] z-[60] overflow-hidden touch-none">
             {status === "IDLE" && (
                 <>
-                      <div className="fixed inset-0 pointer-events-none z-[9999]"><motion.div onClick={() => setIsLightOn(!isLightOn)} animate={{ x: mousePosition.x * 0.05, y: mousePosition.y * 0.05 }} transition={{ type: "tween", ease: "backOut", duration: 0.5 }} className="absolute bottom-[10%] left-[5%] lg:left-[2%] w-[250px] lg:w-[350px] h-[90px] lg:h-[120px] z-[9999] pointer-events-auto cursor-pointer" style={{ transformStyle: 'preserve-3d' }}><div className="relative w-full h-full -rotate-45"><div className="absolute top-0 left-0 w-full lg:w-[300px] h-full bg-gradient-to-b from-[#1a1a1a] via-[#444] to-[#111] shadow-[0_15px_30px_rgba(0,0,0,0.8)] z-[1]"></div><div className="absolute top-0 -left-[20px] lg:-left-[25px] w-[40px] lg:w-[50px] h-full rounded-full bg-[#0a0a0a] z-0"></div><div className="absolute top-0 right-[20px] lg:right-[25px] w-[40px] lg:w-[50px] h-full rounded-full z-[2] border-[2px] border-[#555] transition-all duration-200" style={{ background: isLightOn ? 'radial-gradient(circle at 30% 30%, #fff 0%, #ddd 20%, #222 100%)' : 'radial-gradient(circle at 30% 30%, #333 0%, #111 100%)', boxShadow: isLightOn ? '0 0 40px rgba(255,255,255,0.8)' : 'none' }}></div></div>{!isLightOn && ( <motion.p initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 0] }} transition={{ repeat: Infinity, duration: 2 }} className="absolute -top-[40px] lg:-top-[50px] w-full text-center text-[0.8rem] lg:text-[0.9rem] font-bold text-red-500 tracking-[3px]">CLICK TO OPERATE</motion.p> )}</motion.div></div>
+                      <div className="fixed inset-0 pointer-events-none z-[9999]">
+                         <motion.div 
+                             onClick={() => setIsLightOn(!isLightOn)} 
+                             animate={{ x: mousePosition.x * 0.05, y: mousePosition.y * 0.05 }} 
+                             transition={{ type: "tween", ease: "backOut", duration: 0.5 }} 
+                             className="absolute top-[10%] lg:top-auto lg:bottom-[10%] left-[calc(50%-125px)] lg:left-[2%] w-[250px] lg:w-[350px] h-[90px] lg:h-[120px] z-[9999] pointer-events-auto cursor-pointer" 
+                             style={{ transformStyle: 'preserve-3d' }}
+                         >
+                             {/* 👇 1. ไฟฉายหมุน 60 องศาให้ชี้ลงมา */}
+                             <div className="relative w-full h-full rotate-[60deg] lg:-rotate-45">
+                                 
+                                 {/* 👇 2. แก้ความยาวกระบอกตรงนี้! เปลี่ยน w-full เป็น w-[200px] เพื่อไม่ให้มันยาวทะลุหัวเลนส์ */}
+                                 <div className="absolute top-0 left-0 w-[200px] lg:w-[300px] h-full bg-gradient-to-b from-[#1a1a1a] via-[#444] to-[#111] shadow-[0_15px_30px_rgba(0,0,0,0.8)] z-[1]"></div>
+                                 
+                                 {/* ตูดไฟฉาย */}
+                                 <div className="absolute top-0 -left-[20px] lg:-left-[25px] w-[40px] lg:w-[50px] h-full rounded-full bg-[#0a0a0a] z-0"></div>
+                                 
+                                 {/* 👇 3. หัวไฟฉาย (เลนส์) ปรับ right นิดหน่อยให้พอดีเป๊ะ */}
+                                 <div className="absolute top-0 right-[25px] lg:right-[25px] w-[40px] lg:w-[50px] h-full rounded-full z-[2] border-[2px] border-[#555] transition-all duration-200" 
+                                     style={{ background: isLightOn ? 'radial-gradient(circle at 30% 30%, #fff 0%, #ddd 20%, #222 100%)' : 'radial-gradient(circle at 30% 30%, #333 0%, #111 100%)', boxShadow: isLightOn ? '0 0 40px rgba(255,255,255,0.8)' : 'none' }}>
+                                 </div>
+                                 
+                             </div>
+                             {!isLightOn && ( 
+                                 <motion.p 
+                                     initial={{ opacity: 0 }} 
+                                     animate={{ opacity: [0, 1, 0] }} 
+                                     transition={{ repeat: Infinity, duration: 2 }} 
+                                     // 👇 2. เปลี่ยน -bottom-[35px] เป็น -bottom-[70px] ดันข้อความหนีหัวไฟฉายที่ทิ่มลงมา
+                                     className="absolute -bottom-[70px] lg:bottom-auto lg:-top-[50px] w-full text-center text-[0.8rem] lg:text-[0.9rem] font-bold text-red-500 tracking-[3px]"
+                                 >
+                                     CLICK TO OPERATE
+                                 </motion.p> 
+                             )}
+                         </motion.div>
+                     </div>
                     <AnimatePresence>{isLightOn && ( <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed w-[300px] h-[300px] lg:w-[500px] lg:h-[500px] z-50 pointer-events-none mix-blend-screen rounded-full" style={{ left: rawMouse.x - (window.innerWidth < 1024 ? 150 : 250), top: rawMouse.y - (window.innerWidth < 1024 ? 150 : 250), background: 'radial-gradient(circle, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 70%)' }} /> )}</AnimatePresence>
                     <div className="fixed inset-0 z-21 pointer-events-none flex items-center justify-center"><StaticTextGroup color="#ffffff" /></div>
                     <motion.div animate={{ opacity: isLightOn ? 1 : 0 }} transition={{ duration: 0.2 }} className="fixed inset-0 z-22 pointer-events-none flex items-center justify-center" style={{ maskImage: `radial-gradient(circle ${window.innerWidth < 1024 ? 150 : 250}px at ${rawMouse.x}px ${rawMouse.y}px, black 100%, transparent 0%)`, WebkitMaskImage: `radial-gradient(circle ${window.innerWidth < 1024 ? 150 : 250}px at ${rawMouse.x}px ${rawMouse.y}px, black 100%, transparent 0%)` }}><StaticTextGroup isBloody={true} bloodProps={bloodProps} /></motion.div>
@@ -64,9 +108,14 @@ const FlashlightScene = ({ status, onStart }) => {
             )}
             {status !== "IDLE" && (<div className="fixed inset-0 z-30 flex items-center justify-center"><StuntDoubleGroup status={status} isFallen={["FALLING", "CURTAIN_IN", "CONTENT", "CURTAIN_OUT"].includes(status)} /></div>)}
             
-                <motion.div animate={status === "IDLE" ? { opacity: 1 } : { opacity: 0, pointerEvents: "none" }} className="z-25 absolute bottom-[10%] w-full flex flex-col items-center gap-6 lg:gap-10">
-                <div className="flex gap-6 lg:gap-12 text-white tracking-[4px] lg:tracking-[6px] uppercase font-bold opacity-80 text-[1rem] lg:text-[1.4rem] pointer-events-none"><p>GAME DEV</p><p>•</p><p>WEB DEVELOPER</p></div>
-                <motion.button onClick={() => onStart(isLightOn, setIsLightOn)} whileHover={{ scale: 1.05, backgroundColor: '#ffffff', color: 'black' }} className="px-10 lg:px-16 py-4 lg:py-5 bg-transparent text-white border-[3px] border-white font-bold cursor-pointer tracking-[4px] lg:tracking-[6px] text-[1.2rem] lg:text-[1.5rem] pointer-events-auto transition-all">TURN ON</motion.button>
+                {/* 👇 4. เปลี่ยนเป็น fixed bottom-[10%] ตอกหมุดติดหน้าจอล่างสุด */}
+                <motion.div animate={status === "IDLE" ? { opacity: 1 } : { opacity: 0, pointerEvents: "none" }} className="z-[99] fixed bottom-[10%] w-full flex flex-col items-center gap-6 lg:gap-10">
+                <div className="flex items-center gap-3 lg:gap-8 text-white tracking-[4px] lg:tracking-[8px] uppercase font-bold opacity-90 text-[1rem] lg:text-[1.5rem] pointer-events-none">
+                    <p>GAME DEV</p>
+                    <p className="text-red-600 text-[1.2rem] lg:text-[1.5rem]">•</p>
+                    <p>WEB DEVELOPER</p>
+                </div>
+                <motion.button onClick={() => onStart(isLightOn, setIsLightOn)} whileHover={{ scale: 1.05, backgroundColor: '#ffffff', color: 'black' }} className="px-10 lg:px-16 py-4 lg:py-5 bg-transparent text-white border-[3px] lg:border-[4px] border-white font-bold cursor-pointer tracking-[4px] lg:tracking-[8px] text-[1.2rem] lg:text-[1.5rem] pointer-events-auto transition-all hover:shadow-[0_0_20px_rgba(255,255,255,0.4)]">TURN ON</motion.button>
                 </motion.div>
             </motion.div>
     );
