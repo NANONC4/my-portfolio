@@ -271,14 +271,16 @@ const MainContent = () => {
         {/* 3. RESUME BUTTON */}
         <FadeIn direction="up" delay={0.6}>
             <motion.a 
-                href="/Resume_Chatchai_Danrungruang_GameDev.pdf" 
-                download="Resume_Chatchai_Danrungruang_GameDev.pdf"
-                whileHover={{ scale: 1.05, backgroundColor: "#ffffff", color: "#000000" }}
-                whileTap={{ scale: 0.95 }}
-                className="inline-block px-12 lg:px-20 py-5 bg-red-900/10 border-[2px] border-red-600 text-white font-bold text-[1.1rem] lg:text-[1.3rem] tracking-[0.2em] backdrop-blur-sm cursor-pointer transition-all"
-            >
-                DOWNLOAD RESUME
-            </motion.a>
+    href="/Resume_Chatchai_Danrungruang_GameDev.pdf" 
+    download="Resume_Chatchai_Danrungruang_GameDev.pdf"
+    target="_blank" // 👇 1. เพิ่มตรงนี้ ให้เปิดแท็บใหม่
+    rel="noopener noreferrer" // 👇 2. เพิ่มเพื่อความปลอดภัยเวลาใช้ target="_blank"
+    whileHover={{ scale: 1.05, backgroundColor: "#ffffff", color: "#000000" }}
+    whileTap={{ scale: 0.95 }}
+    className="inline-block px-12 lg:px-20 py-5 bg-red-900/10 border-[2px] border-red-600 text-white font-bold text-[1.1rem] lg:text-[1.3rem] tracking-[0.2em] backdrop-blur-sm cursor-pointer transition-all"
+>
+    DOWNLOAD RESUME
+</motion.a>
         </FadeIn>
 
         {/* 4. CONTACT LINKS (แนวนอนประหยัดที่) */}
