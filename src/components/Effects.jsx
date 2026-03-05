@@ -102,34 +102,24 @@ export const StaticTextGroup = ({ color, isBloody, bloodProps }) => {
         </div>
     );
 };
-// ✅ แก้ไข DrawingBorder: เพิ่มเอฟเฟกต์ "Materialize" (วาดกรอบก่อน -> ของค่อยโผล่)
+// ✅ แก้ไข DrawingBorder: ซ่อนเส้น SVG ในจอมือถือ (hidden lg:block)
 export const DrawingBorder = ({ children }) => {
   return (
-    <div className="relative p-4"> 
+    <div className="relative p-0 lg:p-4 w-full"> 
       
       {/* 1. เนื้อหาข้างใน (Inventory) */}
-      {/* 🔴 แก้ตรงนี้: เปลี่ยน div เป็น motion.div เพื่อสั่ง Animation */}
       <motion.div 
-        className="relative z-10"
-        
-        // เริ่มต้น: ล่องหน (Opacity 0) และย่อเล็กนิดนึง (Scale 0.95)
+        className="relative z-10 w-full"
         initial={{ opacity: 0, scale: 0.95 }} 
-        
-        // ตอนจบ: ชัดเจน (Opacity 1) และขนาดปกติ (Scale 1)
         whileInView={{ opacity: 1, scale: 1 }} 
-        
-        transition={{ 
-            delay: 2.0,   // ⏳ รอ 2 วินาที (ให้เส้นวาดเกือบครบก่อน)
-            duration: 0.5, // ใช้เวลาเฟดเข้า 0.5 วิ
-            ease: "easeOut"
-        }}
+        transition={{ delay: 1.0, duration: 0.5, ease: "easeOut" }}
       >
         {children}
       </motion.div>
 
-      {/* 2. SVG เส้นวาด (Laser Border) - อันนี้โค้ดเดิมครับ */}
+      {/* 2. SVG เส้นวาด (ซ่อนในมือถือ โผล่เฉพาะจอคอม lg:block) */}
       <svg 
-        className="absolute inset-0 w-full h-full pointer-events-none overflow-visible"
+        className="hidden lg:block absolute inset-0 w-full h-full pointer-events-none overflow-visible"
         xmlns="http://www.w3.org/2000/svg"
       >
         <motion.rect
@@ -142,12 +132,9 @@ export const DrawingBorder = ({ children }) => {
           fill="none" 
           stroke="#ff0000" 
           strokeWidth="2" 
-          
-          // Animation เส้นวาด (ใช้เวลา 2.5 วิ)
           initial={{ pathLength: 0, opacity: 0 }} 
           whileInView={{ pathLength: 1, opacity: 1 }} 
           transition={{ duration: 2.5, ease: "easeInOut" }} 
-          
           style={{ filter: "drop-shadow(0 0 8px rgba(255, 0, 0, 0.8))" }}
         />
       </svg>

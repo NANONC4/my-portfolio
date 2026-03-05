@@ -57,10 +57,13 @@ export const Navbar = () => {
     }, []);
 
     return (
-        // 👇 1. ปรับ Layout: มือถือเกาะขอบบน+แนวนอน, คอม(lg)เกาะขอบซ้าย+แนวตั้ง
-        <div className="fixed top-0 left-0 w-full h-16 lg:w-16 lg:h-screen z-50 flex flex-row lg:flex-col justify-center items-center pointer-events-none mix-blend-difference bg-gradient-to-b from-black/50 lg:bg-none to-transparent">
-            {/* 👇 2. จัดกลุ่มไอคอน: มือถือเรียงแนวนอน (flex-row), คอมเรียงแนวตั้ง (flex-col) */}
-            <div className="pointer-events-auto flex flex-row lg:flex-col gap-4 lg:gap-6 items-center">
+        // 👇 1. เอา mix-blend-difference ออก เปลี่ยนเป็น backdrop-blur-md (เบลอหลัง) และใส่ bg-black/60 เพื่อกันข้อความกวนใจ 
+        <div className="fixed top-0 left-0 w-full h-[70px] lg:w-20 lg:h-screen z-[999] flex flex-row lg:flex-col justify-center items-center pointer-events-none bg-black/60 lg:bg-transparent backdrop-blur-md lg:backdrop-blur-none border-b border-white/10 lg:border-none shadow-xl lg:shadow-none">
+            
+            {/* 👇 สำหรับจอคอม: ใส่แถบเบลอเฉพาะด้านซ้าย */}
+            <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-black/80 to-transparent backdrop-blur-sm pointer-events-none w-32"></div>
+
+            <div className="pointer-events-auto flex flex-row lg:flex-col gap-5 lg:gap-8 items-center relative z-10">
                 {navItems.map((item) => {
                     const isActive = activeSection === item.id;
                     return (
@@ -70,10 +73,10 @@ export const Navbar = () => {
                                 whileHover={{ scale: 1.1 }}
                                 whileTap={{ scale: 0.9 }}
                                 className={`
-                                    w-10 h-10 lg:w-12 lg:h-12 flex items-center justify-center rounded-xl transition-all duration-500 relative
+                                    w-11 h-11 lg:w-12 lg:h-12 flex items-center justify-center rounded-xl transition-all duration-300 relative
                                     ${isActive 
-                                        ? 'bg-red-600 text-white shadow-[0_0_15px_rgba(220,38,38,0.4)]' 
-                                        : 'bg-white/5 border border-white/10 text-gray-500 hover:text-white'
+                                        ? 'bg-red-600 text-white shadow-[0_0_15px_rgba(220,38,38,0.6)]' 
+                                        : 'bg-white/10 border border-white/20 text-gray-400 hover:text-white hover:bg-white/20'
                                     }
                                 `}
                             >
@@ -81,15 +84,14 @@ export const Navbar = () => {
                                 {isActive && (
                                     <motion.div 
                                         layoutId="activeGlow"
-                                        className="absolute -inset-[1px] rounded-xl border border-red-400 z-[-1]"
+                                        className="absolute -inset-[2px] rounded-xl border-2 border-red-500/50 z-[-1]"
                                         transition={{ type: "spring", stiffness: 300, damping: 30 }}
                                     />
                                 )}
                             </motion.button>
                             
-                            {/* 👇 3. ปรับ Tooltip: มือถือโผล่ด้านล่าง (-bottom-8), คอมโผล่ด้านขวา (left-14) */}
-                            <div className="absolute -bottom-8 lg:bottom-auto lg:left-14 px-3 py-1.5 bg-[#0a0a0a] border border-white/20 rounded-lg opacity-0 pointer-events-none group-hover:opacity-100 translate-y-2 lg:translate-y-0 lg:-translate-x-2 group-hover:translate-y-0 lg:group-hover:translate-x-1 transition-all duration-300">
-                                <span className={`text-[9px] lg:text-[10px] font-bold tracking-[0.2em] uppercase whitespace-nowrap ${isActive ? 'text-red-500' : 'text-white'}`}>
+                            <div className="absolute -bottom-10 lg:bottom-auto lg:left-16 px-3 py-1.5 bg-[#111] border border-white/20 rounded-md shadow-lg opacity-0 pointer-events-none group-hover:opacity-100 translate-y-2 lg:translate-y-0 lg:-translate-x-2 group-hover:translate-y-0 lg:group-hover:translate-x-1 transition-all duration-300">
+                                <span className={`text-[10px] font-bold tracking-[0.2em] uppercase whitespace-nowrap ${isActive ? 'text-red-500' : 'text-white'}`}>
                                     {item.name}
                                 </span>
                             </div>

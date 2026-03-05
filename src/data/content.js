@@ -2,14 +2,66 @@
 import { Icons } from "../assets/icons"; // (สมมติว่าคุณมีไฟล์ icons แล้ว)
 
 export const skills = [
-    { name: "Unity", icon: Icons.Unity, desc: "Game Engine หลักสำหรับพัฒนาเกม 3D/2D เชี่ยวชาญการจัดการ Scene, Physics และ Animation System" },
-    { name: "C#", icon: Icons.CSharp, desc: "เขียน Script ควบคุม Logic เกม เข้าใจ OOP, Singleton และ Design Patterns สำหรับการพัฒนาเกม" },
-    { name: "React", icon: Icons.React, desc: "กำลังศึกษาเพื่อสร้าง Web UI ที่ทันสมัย ใช้ Hooks และ Context API ในการจัดการ State" },
-    { name: "Firebase", icon: Icons.Firebase, desc: "เชี่ยวชาญการเชื่อมต่อ Backend ทั้ง Authentication, Firestore และ Cloud Functions" },
-    { name: "HTML5", icon: Icons.HTML, desc: "แม่นยำเรื่อง Layout โครงสร้างเว็บ และ Semantic HTML สำหรับ SEO" },
-    { name: "CSS3", icon: Icons.CSS, desc: "ตกแต่งเว็บไซต์ด้วย CSS3, Flexbox, Grid และทำ Responsive Design ได้คล่องแคล่ว" },
-    { name: "JavaScript", icon: Icons.JS, desc: "เขียน Logic เว็บไซต์ด้วย Vanilla JS (ES6+) เชื่อมต่อ DOM และจัดการข้อมูลแบบ Asynchronous" },
-    { name: "Git", icon: Icons.Git, desc: "ใช้ Version Control ในการทำงานร่วมกัน จัดการ Branch และ Merge Conflict ได้" },
+    { 
+        name: "Unity", 
+        icon: Icons.Unity, 
+        desc: "ใช้เป็น Engine หลักในการทำเกม เข้าใจการจัด Scene, ระบบ Physics  พื้นฐานในเกม 3D" 
+    },
+    { 
+        name: "C#", 
+        icon: Icons.CSharp, 
+        desc: "ภาษาหลักที่ใช้เขียนคุม Logic เกม เข้าใจหลักการ OOP และ Design Pattern ที่ใช้บ่อยๆ อย่าง Singleton" 
+    },
+    { 
+        name: "Next.js", 
+        icon: Icons.NextJS, 
+        desc: "เครื่องมือหลักที่ใช้ทำเว็บ Full-stack ตอนนี้ คุ้นเคยกับการใช้ App Router และการเขียน API Routes หลังบ้าน" 
+    },
+    { 
+        name: "TypeScript", 
+        icon: Icons.TypeScript, 
+        desc: "เอามาใช้คุม Type คู่กับ Next.js ช่วยให้โค้ดเป็นระเบียบขึ้นและลดบั๊กจุกจิกตอนส่งข้อมูลคุยกับ Database" 
+    },
+    { 
+        name: "Tailwind CSS", 
+        icon: Icons.Tailwind, 
+        desc: "ใช้สำหรับจัด Layout และแต่ง UI เป็นหลัก ทำเว็บให้รองรับจอมือถือและคอมพิวเตอร์ (Responsive) ได้อย่างดี" 
+    },
+    { 
+        name: "Prisma & SQL", 
+        icon: Icons.Prisma, 
+        desc: "ใช้จัดการฐานข้อมูลคู่กับ Supabase ช่วยให้ออกแบบ Schema และดึงข้อมูลมาใช้ได้ง่ายและปลอดภัยขึ้น" 
+    },
+    { 
+        name: "React", 
+        icon: Icons.React, 
+        desc: "พื้นฐานสำคัญก่อนมาใช้ Next.js เข้าใจการแบ่ง Component และจัดการ State ด้วย Hooks พื้นฐาน" 
+    },
+    { 
+        name: "Firebase", 
+        icon: Icons.Firebase, 
+        desc: "เคยใช้ทำระบบหลังบ้านในโปรเจกต์ก่อนๆ เช่น ระบบ Login, เก็บข้อมูล Firestore และเขียน Cloud Functions" 
+    },
+    { 
+        name: "HTML5", 
+        icon: Icons.HTML, 
+        desc: "เข้าใจการวางโครงสร้างหน้าเว็บ (Layout) และการใช้แท็กต่างๆ " 
+    },
+    { 
+        name: "CSS3", 
+        icon: Icons.CSS, 
+        desc: "เข้าใจหลักการจัดหน้าเว็บด้วย Flexbox และ Grid สามารถ Custom สไตล์พื้นฐานได้" 
+    },
+    { 
+        name: "JavaScript", 
+        icon: Icons.JS, 
+        desc: "ใช้เขียน Logic ฝั่งหน้าบ้าน (ES6) เข้าใจเรื่อง Async/Await และการดึงข้อมูลจาก API" 
+    },
+    { 
+        name: "Git", 
+        icon: Icons.Git, 
+        desc: "ใช้เก็บ Source Code และทำงานร่วมกับเพื่อนในทีมได้ เข้าใจการแตก Branch และแก้ Merge Conflict เบื้องต้น" 
+    },
     
 ];
 
@@ -22,8 +74,9 @@ export const vhsProjects = [
         stack: ["HTML5", "CSS3", "JavaScript (ES6)", "Firebase", "Cloud Functions"], 
         labelColor: "#8a0303", // Dark red theme
         gallery: [
-            "/images/lemony-1.jpg", // ❗ อย่าลืมเอารูปใส่ใน public/images นะครับ
-            "/images/lemony-2.jpg"
+            "/images/lemony-html-1.png", // ❗ อย่าลืมเอารูปใส่ใน public/images นะครับ
+            "/images/lemony-html-2.png",
+            "/images/lemony-html-3.png"
         ],
         // ✅ สถานะ: เสร็จแล้ว (มีปุ่มกด)
         status: "completed",
@@ -35,28 +88,40 @@ export const vhsProjects = [
     {
         id: "tape-02",
         title: "RULES OF HORROR",
-        desc: `โปรเจกต์ Mini-Thesis รูปแบบกลุ่มที่ท้าทายการพัฒนาเกมสยองขวัญมุมมองบุคคลที่ 1 (First-person) บน Unity Engine โดยเน้นการสร้างประสบการณ์เอาชีวิตรอดผ่านระบบ "Rule-based Survival" ที่ผู้เล่นต้องคอยสังเกตและปฏิบัติตามกฎที่เปลี่ยนแปลงไปตามสถานการณ์ ภายในทีมมีการจัดการระบบ Game Logic ที่ซับซ้อน นอกจากการออกแบบระบบการเล่นแล้ว ยังเน้นการจัดการทรัพยากรในโปรเจกต์และการทำงานร่วมกันเป็นทีม`,
-        stack: ["Unity", "C#",  "Version Control (Git)"],
-        
+        desc: `โปรเจกต์ Mini-Thesis รูปแบบงานกลุ่มที่ท้าทายการพัฒนาเกมสยองขวัญมุมมองบุคคลที่ 1 (First-person) บน Unity Engine โดยผมรับหน้าที่เป็นหลักในการพัฒนาระบบ Core Game Logic ทั้งหมด รวมถึงการเขียน Script ระบบ Manager ต่างๆ เพื่อควบคุม Event ภายในเกม, ระบบกฎ (Rule System) ที่เปลี่ยนตามสถานการณ์ และการจัดการทรัพยากรเบื้องหลัง เพื่อให้ประสบการณ์การเล่นลื่นไหลและตรงตามเงื่อนไข "Rule-based Survival" ที่ทีมออกแบบไว้ครับ`,
+        stack: ["Unity", "C#", "System Design", "Version Control (Git)"],
         labelColor: "#c75c00", // Rusted orange
         gallery: [
-            "/images/horror-1.jpg" // ❗ ใส่รูปเกม
+            "/images/7.jpg",
+            "/images/8.jpg",
+            "/images/9.jpg",
+            "/images/10.jpg",
+            "/images/11.jpg",
+            "/images/12.jpg",
+            "/images/13.jpg",
+            "/images/14.jpg",
+            "/images/15.jpg",
+            "/images/16.jpg",
         ],
-        // ✅ สถานะ: กำลังทำ (WIP)
         status: "wip",
         links: {}
     },
     {
-        id: "tape-03",
-        title: "VALENTINE WEB",
-        desc: "โปรเจกต์ในอนาคต: เว็บไซต์ Interactive ของขวัญวันวาเลนไทน์ ที่จะลองวิชา React และ Framer Motion ที่กำลังเรียนอยู่",
-        stack: ["React", "Framer Motion", "CSS Animation"],
-        labelColor: "#4a2c4a", // Dark purple
+       id: "tape-03",
+        title: "LEMONY SHOP PRO",
+        desc: `โปรเจกต์ยกระดับ Lemony Shop สู่ Full-stack Application เต็มรูปแบบ โดย Rewrite โครงสร้างใหม่ทั้งหมดด้วย Next.js และ TypeScript เพื่อประสิทธิภาพและความปลอดภัยที่ดีขึ้น ระบบหลังบ้าน (Admin Dashboard) จัดการฐานข้อมูลผ่าน Prisma ORM เชื่อมต่อกับ Supabase รองรับการจัดการสินค้า โปรโมชัน และคูปองส่วนลด ใช้งาน NextAuth สำหรับระบบสมาชิก เชื่อมต่อ EasySlip API เพื่อตรวจสอบสลิปโอนเงินอัตโนมัติอย่างแม่นยำ พร้อมจัดการไฟล์รูปภาพด้วย UploadThing และระบบแจ้งเตือนสถานะต่างๆ ผ่าน LINE Notify`,
+        stack: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "NextAuth", "EasySlip API", "UploadThing", "LINE Notify"],
+        labelColor: "#1e1b4b", // Dark Indigo (ให้ดูเป็นสาย Tech/Pro ขึ้น)
         gallery: [
-            "/images/valentine-concept.jpg" // ❗ ใส่รูป Concept
+            "/images/lemony-pro-1.png", // ❗ อย่าลืมแคปรูปเว็บใหม่มาใส่นะครับ
+            "/images/lemony-pro-2.png",
+            "/images/lemony-pro-3.png",
+            "/images/lemony-pro-4.png"
         ],
-        // ✅ สถานะ: แผนงาน (Planned)
-        status: "planned",
-        links: {}
+        status: "completed", 
+        links: {
+            demo: "https://www.lemonyshop.com/", // ลิงก์จริง
+            github: "https://github.com/NANONC4/lemony-shop-pro"
+        }
     },
 ];
