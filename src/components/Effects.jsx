@@ -69,26 +69,35 @@ const LiquidLayer = ({ color, height, zIndex, delay }) => (
     </motion.div>
 );
 
+// 👇 1. เพิ่มตัวช่วยหั่นตัวอักษรรอไว้ (เอาไว้เหนือ StaticTextGroup)
+const SplitText = ({ text, className, styleProps }) => {
+    const segmenter = new Intl.Segmenter('th-TH', { granularity: 'grapheme' });
+    const letters = Array.from(segmenter.segment(text)).map(s => s.segment);
+    return (
+        <div className={className} style={styleProps}>
+            {letters.map((letter, index) => (
+                <span key={index} style={{ display: "inline" }}>
+                    {letter === " " ? "\u00A0" : letter}
+                </span>
+            ))}
+        </div>
+    );
+};
+
+// 👇 2. นำ SplitText มาใช้แทน div ข้อความธรรมดา
 export const StaticTextGroup = ({ color, isBloody, bloodProps }) => {
     const styleProps = isBloody ? bloodProps : { color: color };
     return (
         <div className="flex flex-col items-center gap-[15px] lg:gap-[20px] px-4 text-center">
-            {/* เติม pl-[0.5em] ชดเชย tracking เพื่อให้คำว่า PORTFOLIO ตรงกลางเป๊ะ */}
-            <div style={styleProps} className="text-[clamp(1rem,2vw,1.5rem)] tracking-[0.5em] font-bold mb-[10px] m-0 pl-[0.5em]">PORTFOLIO</div>
-            <div style={styleProps} className="font-black leading-[0.9] tracking-[-2px] m-0 text-[clamp(3rem,12vw,9rem)]">CHATCHAI</div>
-            <div style={styleProps} className="font-black leading-[0.9] tracking-[-2px] m-0 text-[clamp(3rem,12vw,9rem)]">DANRUNGRUANG</div>
+            <SplitText text="PORTFOLIO" styleProps={styleProps} className="text-[clamp(1rem,2vw,1.5rem)] tracking-[0.5em] font-bold mb-[10px] m-0 pl-[0.5em]" />
+            <SplitText text="CHATCHAI" styleProps={styleProps} className="font-black leading-[0.9] tracking-[-2px] m-0 text-[clamp(3rem,12vw,9rem)]" />
+            <SplitText text="DANRUNGRUANG" styleProps={styleProps} className="font-black leading-[0.9] tracking-[-2px] m-0 text-[clamp(3rem,12vw,9rem)]" />
             
-            {/* 👇 จัด Flex 3 ก้อน และเติม pl (Padding Left) ชดเชย tracking */}
-            <div className="flex flex-wrap items-center justify-center gap-3 lg:gap-5 mt-[15px] lg:mt-[25px] opacity-90">
-                <div style={styleProps} className="text-[clamp(0.85rem,1.5vw,1.2rem)] tracking-[2px] lg:tracking-[4px] font-medium m-0 pl-[2px] lg:pl-[4px]">
-                    มหาวิทยาลัยศรีปทุม
-                </div>
-                <div style={styleProps} className="text-red-600 text-[1rem] lg:text-[1.2rem] opacity-70 m-0">
-                    •
-                </div>
-                <div style={styleProps} className="text-[clamp(0.85rem,1.5vw,1.2rem)] tracking-[2px] lg:tracking-[4px] font-medium m-0 pl-[2px] lg:pl-[4px]">
-                    สาขาอินเตอร์แอคทีฟและเกม
-                </div>
+            {/* ✅ ถอด flex-wrap ออก + เพิ่ม whitespace-nowrap + ลดขนาดเล็กน้อย */}
+            <div className="flex items-center justify-center gap-[4px] lg:gap-5 mt-[15px] lg:mt-[25px] opacity-90 whitespace-nowrap">
+                <SplitText text="มหาวิทยาลัยศรีปทุม" styleProps={styleProps} className="text-[clamp(0.75rem,1.5vw,1.2rem)] tracking-[2px] lg:tracking-[4px] font-medium m-0 pl-[2px] lg:pl-[4px]" />
+                <SplitText text="•" styleProps={styleProps} className="text-red-600 text-[0.8rem] lg:text-[1.2rem] opacity-70 m-0" />
+                <SplitText text="สาขาอินเตอร์แอคทีฟและเกม" styleProps={styleProps} className="text-[clamp(0.75rem,1.5vw,1.2rem)] tracking-[2px] lg:tracking-[4px] font-medium m-0 pl-[2px] lg:pl-[4px]" />
             </div>
         </div>
     );
@@ -157,11 +166,11 @@ export const StuntDoubleGroup = ({ status, isFallen }) => {
             <FallingLine text="CHATCHAI" status={status} className="font-black leading-[0.9] tracking-[-2px] m-0 text-[clamp(3rem,12vw,9rem)]" />
             <FallingLine text="DANRUNGRUANG" status={status} className="font-black leading-[0.9] tracking-[-2px] m-0 text-[clamp(3rem,12vw,9rem)]" />
             
-            {/* 👇 ทำ Flex แยกก้อนให้ตอนร่วง ก็ยังเรียงตัวสวยงามเป๊ะๆ */}
-            <div className="flex flex-wrap items-center justify-center gap-3 lg:gap-5 mt-[15px] lg:mt-[25px] opacity-90">
-                <FallingLine text="มหาวิทยาลัยศรีปทุม" status={status} className="text-[clamp(0.85rem,1.5vw,1.2rem)] tracking-[2px] lg:tracking-[4px] font-medium m-0 pl-[2px] lg:pl-[4px]" />
-                <FallingLine text="•" status={status} className="text-red-600 text-[1rem] lg:text-[1.2rem] opacity-70 m-0" />
-                <FallingLine text="สาขาอินเตอร์แอคทีฟและเกม" status={status} className="text-[clamp(0.85rem,1.5vw,1.2rem)] tracking-[2px] lg:tracking-[4px] font-medium m-0 pl-[2px] lg:pl-[4px]" />
+            {/* ✅ ทำเหมือนกันเพื่อให้อนิเมชั่นลื่นไหล ไม่เด้งตัดบรรทัด */}
+            <div className="flex items-center justify-center gap-[4px] lg:gap-5 mt-[15px] lg:mt-[25px] opacity-90 whitespace-nowrap">
+                <FallingLine text="มหาวิทยาลัยศรีปทุม" status={status} className="text-[clamp(0.75rem,1.5vw,1.2rem)] tracking-[2px] lg:tracking-[4px] font-medium m-0 pl-[2px] lg:pl-[4px]" />
+                <FallingLine text="•" status={status} className="text-red-600 text-[0.8rem] lg:text-[1.2rem] opacity-70 m-0" />
+                <FallingLine text="สาขาอินเตอร์แอคทีฟและเกม" status={status} className="text-[clamp(0.75rem,1.5vw,1.2rem)] tracking-[2px] lg:tracking-[4px] font-medium m-0 pl-[2px] lg:pl-[4px]" />
             </div>
         </motion.div>
     );
