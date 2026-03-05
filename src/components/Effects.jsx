@@ -169,25 +169,26 @@ export const StuntDoubleGroup = ({ status, isFallen }) => {
 
 // ✅ แก้ไขแค่ Component นี้ครับ (เอาไปทับตัวเดิมล่างสุดของ Effects.jsx)
 // ✅ แก้ไข Component นี้ตัวเดียว (เอาไปทับตัวเดิมล่างสุดของ Effects.jsx)
+// ✅ แก้ไข Component นี้ตัวเดียว (เอาไปทับตัวเดิมล่างสุดของ Effects.jsx)
 const FallingLine = ({ text, status, className }) => {
-    const letters = text.split("");
+    // 👇 ใช้ Intl.Segmenter เพื่อหั่นภาษาไทยไม่ให้สระ/วรรณยุกต์แตกกระจาย
+    const segmenter = new Intl.Segmenter('th-TH', { granularity: 'grapheme' });
+    const letters = Array.from(segmenter.segment(text)).map(s => s.segment);
+
     return (
         <div className={className}>
             {letters.map((letter, index) => (
                 <motion.span 
                     key={index} 
-                    // 💡 หัวใจสำคัญ 1: เริ่มต้นให้เป็น inline (เหมือนตัวหนังสือปกติ 100%)
                     style={{ display: "inline" }} 
                     variants={{ 
                         bleed: { 
                             color: ["#ffffff", "#ff0000"], 
                             opacity: 1, 
-                            // ช่วงเลือดออก: ยังเป็น inline อยู่ (ตำแหน่งจะนิ่งสนิท)
                             display: "inline",
                             transition: { duration: 1.5, ease: "easeInOut" } 
                         }, 
                         fall: { 
-                            // 💡 หัวใจสำคัญ 2: เปลี่ยนเป็น inline-block เฉพาะตอนเริ่มร่วงเท่านั้น!
                             display: "inline-block",
                             y: "150vh", 
                             rotate: Math.random() * 180 - 90, 
