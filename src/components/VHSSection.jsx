@@ -24,30 +24,54 @@ const ControlButton = ({ label, onClick, disabled }) => (
 );
 
 // ✅ BUTTON GROUP: ส่วนจัดการปุ่มลิงก์ (เหมือนเดิม)
+// ✅ BUTTON GROUP: ส่วนจัดการปุ่มลิงก์ (แก้ให้ซ่อนปุ่มที่ไม่มีลิงก์ได้)
+// ✅ BUTTON GROUP: ส่วนจัดการปุ่มลิงก์
 const ProjectActions = ({ project }) => {
     if (!project) return null;
 
     if (project.status === "completed") {
         return (
             <div className="flex flex-wrap gap-4 mt-6 border-t border-green-900/30 pt-4">
-                <a href={project.links.demo} target="_blank" rel="noopener noreferrer">
-                    <motion.button
-                        whileHover={{ scale: 1.05, backgroundColor: "rgba(34, 197, 94, 0.2)" }}
-                        whileTap={{ scale: 0.95 }}
-                        className="px-4 py-2 bg-green-900/20 border border-green-600 text-green-400 text-xs font-bold tracking-widest uppercase hover:text-white transition-colors flex items-center gap-2 cursor-pointer"
-                    >
-                        <span>▶</span> EXECUTE_DEMO
-                    </motion.button>
-                </a>
-                <a href={project.links.github} target="_blank" rel="noopener noreferrer">
-                    <motion.button
-                        whileHover={{ scale: 1.05, backgroundColor: "rgba(255, 255, 255, 0.1)" }}
-                        whileTap={{ scale: 0.95 }}
-                        className="px-4 py-2 bg-white/5 border border-gray-500 text-gray-400 text-xs font-bold tracking-widest uppercase hover:text-white transition-colors flex items-center gap-2 cursor-pointer"
-                    >
-                        <span>&lt;/&gt;</span> SOURCE_CODE
-                    </motion.button>
-                </a>
+                
+                {/* 1. ปุ่มโหลด Demo (ของเดิม) */}
+                {project.links?.demo && (
+                    <a href={project.links.demo} target="_blank" rel="noopener noreferrer">
+                        <motion.button
+                            whileHover={{ scale: 1.05, backgroundColor: "rgba(34, 197, 94, 0.2)" }}
+                            whileTap={{ scale: 0.95 }}
+                            className="px-4 py-2 bg-green-900/20 border border-green-600 text-green-400 text-xs font-bold tracking-widest uppercase hover:text-white transition-colors flex items-center gap-2 cursor-pointer"
+                        >
+                            <span>▶</span> EXECUTE_DEMO
+                        </motion.button>
+                    </a>
+                )}
+
+                {/* 👇 2. เพิ่มปุ่มเอกสาร (Canva) ตรงนี้ครับ */}
+                {project.links?.document && (
+                    <a href={project.links.document} target="_blank" rel="noopener noreferrer">
+                        <motion.button
+                            whileHover={{ scale: 1.05, backgroundColor: "rgba(255, 255, 255, 0.1)" }}
+                            whileTap={{ scale: 0.95 }}
+                            className="px-4 py-2 bg-white/5 border border-gray-400 text-gray-300 text-xs font-bold tracking-widest uppercase hover:text-white transition-colors flex items-center gap-2 cursor-pointer"
+                        >
+                            <span>📄</span> DEV_LOGS
+                        </motion.button>
+                    </a>
+                )}
+
+                {/* 3. ปุ่ม GitHub (เผื่อตลับเทป Lemony Shop ยังอยากใช้อยู่) */}
+                {project.links?.github && (
+                    <a href={project.links.github} target="_blank" rel="noopener noreferrer">
+                        <motion.button
+                            whileHover={{ scale: 1.05, backgroundColor: "rgba(255, 255, 255, 0.1)" }}
+                            whileTap={{ scale: 0.95 }}
+                            className="px-4 py-2 bg-white/5 border border-gray-500 text-gray-400 text-xs font-bold tracking-widest uppercase hover:text-white transition-colors flex items-center gap-2 cursor-pointer"
+                        >
+                            <span>&lt;/&gt;</span> SOURCE_CODE
+                        </motion.button>
+                    </a>
+                )}
+
             </div>
         );
     }
@@ -107,8 +131,12 @@ export const VHSProjectSection = () => {
 
     const changeChannel = (direction) => {
         if (!currentTape) return;
-        if (direction === 'next') setSlideIndex((prev) => (prev + 1) % currentTape.gallery.length);
-        else setSlideIndex((prev) => (prev - 1 + currentTape.gallery.length) % currentTape.gallery.length);
+        
+        // ถัามีวิดีโอ จำนวนช่องทั้งหมด = วิดีโอ (1) + รูปภาพทั้งหมด
+        const totalChannels = currentTape.video ? currentTape.gallery.length + 1 : currentTape.gallery.length;
+        
+        if (direction === 'next') setSlideIndex((prev) => (prev + 1) % totalChannels);
+        else setSlideIndex((prev) => (prev - 1 + totalChannels) % totalChannels);
     };
 
     const headerVariant = { hidden: { opacity: 0, y: -20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6 } } };
@@ -158,13 +186,41 @@ export const VHSProjectSection = () => {
                     {/* TV Screen */}
                     <div className="relative aspect-video bg-[#1a1a1a] rounded-t-lg border-[10px] lg:border-[15px] border-[#222] shadow-2xl overflow-hidden">
                         <div className="absolute inset-0 bg-black flex items-center justify-center overflow-hidden rounded-lg">
-                            <AnimatePresence mode="wait">
+                     <AnimatePresence mode="wait">
                                 {currentTape && vcrStatus === "PLAYING" ? (
-                                    <motion.div key={slideIndex} initial={{ opacity: 0, scale: 1.1, filter: "brightness(2)" }} animate={{ opacity: 1, scale: 1, filter: "brightness(1)" }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} className="relative w-full h-full">
-                                        <img src={currentTape.gallery[slideIndex]} className="w-full h-full object-cover opacity-90" alt="project" />
-                                        <div className="absolute top-2 lg:top-4 left-4 lg:left-6 text-green-400 text-sm lg:text-2xl font-bold tracking-widest drop-shadow-md font-mono">CH-0{slideIndex + 1} &gt; {currentTape.title}</div>
-                                        <div className="absolute top-2 lg:top-4 right-4 lg:right-6 text-green-400 font-mono text-[10px] lg:text-sm animate-pulse">REC ●</div>
-                                    </motion.div>
+                                    (() => {
+                                        // เช็กว่าหน้าปัจจุบันคือหน้าแรก (CH-01) และมีวิดีโออยู่หรือไม่
+                                        const isVideoSlide = currentTape.video && slideIndex === 0;
+                                        // ถัามีวิดีโอ รูปแรกใน gallery จะเริ่มที่ช่อง 2 (slideIndex - 1)
+                                        const imageIndex = currentTape.video ? slideIndex - 1 : slideIndex;
+
+                                        return (
+                                            <motion.div key={currentTape.id + slideIndex} initial={{ opacity: 0, scale: 1.1, filter: "brightness(2)" }} animate={{ opacity: 1, scale: 1, filter: "brightness(1)" }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} className="relative w-full h-full flex items-center justify-center bg-black">
+                                                
+                                                {isVideoSlide ? (
+                                                    // โชว์วิดีโอ
+                                                    <video 
+                                                        src={currentTape.video}
+                                                        autoPlay 
+                                                        controls // ✅ ใส่คำสั่งนี้เพื่อให้มีปุ่ม Play/Pause, ย้อนเวลา, ปรับเสียง
+                                                        playsInline
+                                                        preload="metadata"
+                                                        className="w-full h-full object-contain opacity-90 z-20" // เปลี่ยนเป็น object-contain เผื่อวิดีโอสัดส่วนไม่พอดีจอ
+                                                        style={{ filter: 'contrast(1.2) sepia(0.2) hue-rotate(-10deg)' }} 
+                                                    />
+                                                ) : (
+                                                    // โชว์รูปภาพตามปกติ
+                                                    <img src={currentTape.gallery[imageIndex]} className="w-full h-full object-cover opacity-90" alt="project" />
+                                                )}
+
+                                                {/* ข้อความ Channel และ REC (ใส่ pointer-events-none เพื่อไม่ให้บังปุ่มกดวิดีโอ) */}
+                                                <div className="absolute top-2 lg:top-4 left-4 lg:left-6 text-green-400 text-sm lg:text-2xl font-bold tracking-widest drop-shadow-md font-mono z-10 pointer-events-none">
+                                                    {isVideoSlide ? `PLAYING > ${currentTape.title}` : `CH-0${slideIndex + 1} > ${currentTape.title}`}
+                                                </div>
+                                                <div className="absolute top-2 lg:top-4 right-4 lg:right-6 text-green-400 font-mono text-[10px] lg:text-sm animate-pulse z-10 pointer-events-none">REC ●</div>
+                                            </motion.div>
+                                        );
+                                    })()
                                 ) : (
                                     <div className="absolute inset-0 bg-[#111] flex flex-col items-center justify-center"><div className="text-[#333] text-2xl lg:text-4xl font-bold tracking-[6px] lg:tracking-[10px] animate-pulse">NO SIGNAL</div></div>
                                 )}

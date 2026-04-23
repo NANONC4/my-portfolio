@@ -66,7 +66,7 @@ export const skills = [
 ];
 
 export const vhsProjects = [
-    {
+    {   
         id: "tape-01",
         title: "LEMONY SHOP",
        desc: `โปรเจกต์ Web Application เติมเกมที่เน้นความลื่นไหลและระบบหลังบ้านที่ไว้ใจได้ 100% โดยตัว UI/UX ดีไซน์ด้วย HTML5/CSS3 แบบ Responsive รองรับการใช้งานผ่านมือถือได้สมบูรณ์แบบ ขับเคลื่อนระบบด้วย Firebase Firestore และ Auth ของ Google เพื่อจัดการข้อมูลคำสั่งซื้อแบบ Real-time พร้อมยกระดับความปลอดภัยด้วยการใช้ Node.js บน Cloud Functions เชื่อมต่อ EasySlip API ตรวจสอบสลิปโอนเงินอัตโนมัติเพื่อดักจับสลิปปลอมหรือยอดเงินไม่ตรงได้ทันที นอกจากนี้ยังมีระบบ Automation แจ้งเตือนแอดมินผ่าน LINE Notify และระบบ Reward System สำหรับสะสมแต้มแลกของรางวัลให้ลูกค้าโดยอัตโนมัติครับ`,
@@ -91,6 +91,7 @@ export const vhsProjects = [
         desc: `โปรเจกต์ Mini-Thesis รูปแบบงานกลุ่มที่ท้าทายการพัฒนาเกมสยองขวัญมุมมองบุคคลที่ 1 (First-person) บน Unity Engine โดยผมรับหน้าที่เป็นหลักในการพัฒนาระบบ Core Game Logic ทั้งหมด รวมถึงการเขียน Script ระบบ Manager ต่างๆ เพื่อควบคุม Event ภายในเกม, ระบบกฎ (Rule System) ที่เปลี่ยนตามสถานการณ์ และการจัดการทรัพยากรเบื้องหลัง เพื่อให้ประสบการณ์การเล่นลื่นไหลและตรงตามเงื่อนไข "Rule-based Survival" ที่ทีมออกแบบไว้ครับ`,
         stack: ["Unity", "C#", "System Design", "Version Control (Git)"],
         labelColor: "#c75c00", // Rusted orange
+        video: "/videos/rules-gameplay.mp4.mp4",
         gallery: [
             "/images/7.jpg",
             "/images/8.jpg",
@@ -103,8 +104,8 @@ export const vhsProjects = [
             "/images/15.jpg",
             "/images/16.jpg",
         ],
-        status: "wip",
-        links: {}
+        status: "completed",
+        links: {demo: "https://drive.google.com/file/d/1zyA-MeBdRYvWHQ0EiAAQQyGj3gAzOp6n/view?usp=sharing",document: "https://canva.link/ajib9dtbqhgsl05"}
     },
     {
        id: "tape-03",
